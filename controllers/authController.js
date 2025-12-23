@@ -114,4 +114,5 @@ module.exports = {
   loginAdmin,
   getMe,
   logout,
+  sendTokenResponse
 };

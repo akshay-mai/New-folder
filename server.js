@@ -6,6 +6,7 @@ const connectDB = require('./config/db');
 const path = require('path');
 const uploadRoute = require('./routes/google');
 const geoip = require('geoip-lite');
+
 // Load environment variables
 dotenv.config();
 // console.log(connectDB)
@@ -19,7 +20,8 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:3002', // if you're using port 3002
-  'https://joyful-cassata-0ecc9f.netlify.app'
+  'https://joyful-cassata-0ecc9f.netlify.app',
+  'http://localhost:8080'
 ];
 
 app.use(cors({
@@ -57,6 +59,7 @@ app.use('/api/courses', require('./routes/courseRoutes'));
 app.use('/api/class-subjects', require('./routes/classSubjectRoutes'));
 app.use('/haha', uploadRoute);
 app.set('trust proxy', true); // Needed if behind proxy
+app.use('/auth', require('./routes/auth'));
 
 app.get('/get-location', (req, res) => {
   const ip = req.ip || req.connection.remoteAddress;
