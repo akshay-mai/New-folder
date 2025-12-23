@@ -21,7 +21,8 @@ const allowedOrigins = [
   'http://localhost:3002', // if you're using port 3002
   'https://joyful-cassata-0ecc9f.netlify.app',
   'http://localhost:8080',
-  'https://stalwart-piroshki-ad682a.netlify.app'
+  'https://stalwart-piroshki-ad682a.netlify.app',
+  'https://monumental-cannoli-b1086b.netlify.app'
 ];
 
 app.use(cors({
