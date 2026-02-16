@@ -17,7 +17,7 @@ const storage = multer.diskStorage({
 const upload = multer({
   storage: storage,
   fileFilter: (req, file, cb) => {
-    console.log("file in fileFilter===",{file}) 
+   
     if (file.mimetype === 'application/pdf') cb(null, true);
     else cb(new Error('Only PDF files allowed!'));
   },
@@ -52,11 +52,10 @@ router.post('/upload', upload.single('file'), async (req, res) => {
   
   try {
     const auth= await authorize();
-    console.log("req",JSON.stringify(req.body.file))
-    console.log("req.file===",{file:req.file})
+    
     const { title, description } = req.body;
     const file = req.file;
-    console.log("file===>",{file})
+  
     const driveFile = await uploadFileToDrive.newFileUpload(file);
      const newFile = await File.create({
       title,

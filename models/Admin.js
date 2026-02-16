@@ -38,7 +38,7 @@ AdminSchema.pre('save', async function (next) {
 
 // Sign JWT and return
 AdminSchema.methods.getSignedJwtToken = function () {
-  console.log({config})
+  
   return jwt.sign({ id: this._id }, config.jwtSecret, {
     expiresIn: config.jwtExpire,
   });

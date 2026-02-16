@@ -32,9 +32,9 @@ async function listFiles(auth) {
 
         const files = response.data.files;
         if (files.length) {
-            console.log('Available files:');
+            
             files.forEach(file => {
-                console.log(`${file.name} (${file.id})`);
+                
             });
         } else {
             console.log('No files found.');
@@ -63,7 +63,7 @@ async function uploadFile(auth, filePath, folderId) {
             fields: 'id'
         });
 
-        console.log('File uploaded successfully. File ID:', response.data.id);
+        
         return response.data;
     } catch (error) {
         throw new Error(`Error uploading file to Google Drive: ${error.message}`);

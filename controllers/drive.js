@@ -8,8 +8,7 @@ const User = require('../models/users');
 dotenv.config();
 
 const SCOPES = ['https://www.googleapis.com/auth/drive.file'];
-console.log("process.env.CLIENT_ID",process.env.CLIENT_ID)
-console.log("process.env.CLIENT_EMAIL",process.env.CLIENT_EMAIL)
+
 
 const auth = new google.auth.GoogleAuth({
   credentials: {
@@ -73,12 +72,12 @@ async function listFolders() {
       supportsAllDrives: true,
     });
 
-    console.log('Folders shared with service account:', response.data.files);
+ 
   return response.data.files;
 } 
 async function newFileUpload(file){
  const user = await User.findOne({ name: 'Suraj' });
- console.log({user});
+ 
    const oauthClient = new google.auth.OAuth2(
     process.env.OAUTH_CLIENT_ID,
     process.env.OAUTH_CLIENT_SECRET,

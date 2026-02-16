@@ -13,7 +13,7 @@ const registerAdmin = asyncHandler(async (req, res) => {
   try{
 
     const adminExists = await Admin.findOne({ email });
-  console.log({adminExists})
+ 
   if (adminExists) {
     return res.status(400).json({
       success: false,
@@ -39,7 +39,7 @@ const registerAdmin = asyncHandler(async (req, res) => {
 // @access  Public
 const loginAdmin = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
-console.log({email,password})
+
   // Validate email & password
   if (!email || !password) {
     return res.status(400).json({

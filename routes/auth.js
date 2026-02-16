@@ -21,7 +21,7 @@ router.get('/google', (req, res) => {
 
 router.get('/google/callback', async (req, res) => {
   try {
-    console.log({ query: req.query });
+    
 
     // Check if code exists
     if (!req.query.code) {
@@ -29,16 +29,16 @@ router.get('/google/callback', async (req, res) => {
     }
 
     const { tokens } = await oauthClient.getToken(req.query.code);
-    console.log({ tokens });
+   
 
     // Set credentials BEFORE making any API calls
     oauthClient.setCredentials(tokens);
-    console.log('OAuth Client Credentials Set', oauthClient.credentials);
+    
 
     // Get user info from Google
     const oauth2 = google.oauth2({ version: 'v2', auth: oauthClient });
     const { data: userInfo } = await oauth2.userinfo.get();
-    console.log('User Info Retrieved:', userInfo);
+
 
     // Only encrypt refresh_token if it exists
     const updateData = {
@@ -69,20 +69,20 @@ router.get('/google/callback', async (req, res) => {
 
     // Generate JWT tokens for the admin
     const jwtToken = admin.getSignedJwtToken();
-    console.log('JWT Token Generated:', jwtToken);
+    
 
     // Redirect to frontend with tokens as URL parameters
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3002';
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
     const redirectUrl = `${frontendUrl}/admin?token=${jwtToken}`;
     
-    console.log('Redirecting to:', redirectUrl);
+    
     res.redirect(redirectUrl);
     
   } catch (error) {
     console.error('OAuth Error:', error);
     
     // Redirect to frontend with error
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3002';
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
     res.redirect(`${frontendUrl}/login?error=${encodeURIComponent(error.message)}`);
   }
 });
