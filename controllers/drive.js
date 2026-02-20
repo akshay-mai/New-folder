@@ -1,4 +1,5 @@
-const fs = require('fs');
+// const fs = require('fs');
+const { Readable } = require('stream');
 const { google } = require('googleapis');
 const path = require('path');
 const dotenv = require('dotenv');
@@ -9,7 +10,12 @@ dotenv.config();
 
 const SCOPES = ['https://www.googleapis.com/auth/drive.file'];
 
-
+function bufferToStream(buffer) {
+  const stream = new Readable();
+  stream.push(buffer);
+  stream.push(null);
+  return stream;
+}
 const auth = new google.auth.GoogleAuth({
   credentials: {
     type: process.env.TYPE,
@@ -75,10 +81,40 @@ async function listFolders() {
  
   return response.data.files;
 } 
-async function newFileUpload(file){
- const user = await User.findOne({ name: 'Suraj' });
+// old function that create file in local storage and then upload to drive and delete local file
+// async function newFileUpload(file){
+//  const user = await User.findOne({ name: 'Suraj' });
  
-   const oauthClient = new google.auth.OAuth2(
+//    const oauthClient = new google.auth.OAuth2(
+//     process.env.OAUTH_CLIENT_ID,
+//     process.env.OAUTH_CLIENT_SECRET,
+//     process.env.REDIRECT_URI
+//   );
+
+//   oauthClient.setCredentials({
+//     refresh_token: decrypt(user.refreshToken),
+//   });
+
+//   const drive = google.drive({ version: 'v3', auth: oauthClient });
+
+//   const res = await drive.files.create({
+//     requestBody: { name: file.originalname },
+//     media: {
+//       mimeType: file.mimetype,
+//       body: fs.createReadStream(file.path),
+//     },
+//     fields: 'id, webViewLink',
+//   });
+
+//   return res.data;
+
+// }
+
+async function newFileUpload(file) {
+
+  const user = await User.findOne({ name: 'Suraj' });
+
+  const oauthClient = new google.auth.OAuth2(
     process.env.OAUTH_CLIENT_ID,
     process.env.OAUTH_CLIENT_SECRET,
     process.env.REDIRECT_URI
@@ -90,17 +126,27 @@ async function newFileUpload(file){
 
   const drive = google.drive({ version: 'v3', auth: oauthClient });
 
-  const res = await drive.files.create({
-    requestBody: { name: file.originalname },
+  const response = await drive.files.create({
+    requestBody: {
+      name: file.originalname,
+      parents: ["17rctO_tVEK14-ueS_YnzLsHzMyAO9Hlk"]
+    },
     media: {
       mimeType: file.mimetype,
-      body: fs.createReadStream(file.path),
+      body: bufferToStream(file.buffer)
     },
-    fields: 'id, webViewLink',
+    fields: 'id, webViewLink'
   });
 
-  return res.data;
+  await drive.permissions.create({
+    fileId: response.data.id,
+    requestBody: {
+      role: 'reader',
+      type: 'anyone'
+    }
+  });
 
+  return response.data;
 }
 
 module.exports = uploadFileToDrive;

@@ -8,11 +8,7 @@ const { authorize, listFiles, uploadFile } = require('../controllers/testDrive')
 const router = express.Router();
 
 // Multer setup for local temp storage
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, 'uploads/'),
-  filename: (req, file, cb) =>
-    cb(null, `${Date.now()}-${file.originalname}`),
-});
+const storage = multer.memoryStorage();
 
 const upload = multer({
   storage: storage,
@@ -23,7 +19,7 @@ const upload = multer({
   },
 });
 
-// Upload endpoint
+// Upload endpoint  old one which create file in local storage and then upload to drive and delete local file
 // router.post('/upload', upload.single('file'), async (req, res) => {
   
 //   try {
@@ -48,29 +44,57 @@ const upload = multer({
 //     res.status(500).json({ message: err.message });
 //   }
 // });
+
+// new upload 
 router.post('/upload', upload.single('file'), async (req, res) => {
-  
   try {
-    const auth= await authorize();
-    
+
     const { title, description } = req.body;
     const file = req.file;
-  
+
+    if (!file) {
+      return res.status(400).json({ message: "PDF missing" });
+    }
+
     const driveFile = await uploadFileToDrive.newFileUpload(file);
-     const newFile = await File.create({
+
+    const newFile = await File.create({
       title,
       description,
       filePath: driveFile.webViewLink,
       fileName: file.originalname,
     });
 
-//     res.status(200).json(newFile);
     res.status(200).json(newFile);
+
   } catch (err) {
-    console.log(err)
+    console.log(err);
     res.status(500).json({ message: err.message });
   }
 });
+// router.post('/upload', upload.single('file'), async (req, res) => {
+  
+//   try {
+//     const auth= await authorize();
+    
+//     const { title, description } = req.body;
+//     const file = req.file;
+  
+//     const driveFile = await uploadFileToDrive.newFileUpload(file);
+//      const newFile = await File.create({
+//       title,
+//       description,
+//       filePath: driveFile.webViewLink,
+//       fileName: file.originalname,
+//     });
+
+// //     res.status(200).json(newFile);
+//     res.status(200).json(newFile);
+//   } catch (err) {
+//     console.log(err)
+//     res.status(500).json({ message: err.message });
+//   }
+// });
 // router.get('/folders', async (req, res) => {
 //   try {
 //     const response =  await uploadFileToDrive.listFolders();
