@@ -22,7 +22,8 @@ const allowedOrigins = [
   'https://joyful-cassata-0ecc9f.netlify.app',
   'http://localhost:8080',
   'https://stalwart-piroshki-ad682a.netlify.app',
-  'https://monumental-cannoli-b1086b.netlify.app'
+  'https://monumental-cannoli-b1086b.netlify.app',
+  'http://localhost:5002',
 ];
 
 app.use(cors({

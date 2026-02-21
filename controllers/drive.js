@@ -40,7 +40,7 @@ async function uploadFileToDrive(file) {
 //  console.log(oauthClient.credentials)
   const fileMetadata = {
     name: file.originalname,
-    parents: ["17rctO_tVEK14-ueS_YnzLsHzMyAO9Hlk"],
+    parents: ["1_n3_LcCxS1CiQGbppqNfxE6u_FocLMZX"],
   };
 
   const media = {
@@ -129,7 +129,7 @@ async function newFileUpload(file) {
   const response = await drive.files.create({
     requestBody: {
       name: file.originalname,
-      parents: ["17rctO_tVEK14-ueS_YnzLsHzMyAO9Hlk"]
+      parents: ["1_n3_LcCxS1CiQGbppqNfxE6u_FocLMZX"]
     },
     media: {
       mimeType: file.mimetype,
